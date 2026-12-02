@@ -21,11 +21,11 @@ public class Client {
     private String nom;
     @Column(nullable = false, length = 20)
     private String prenom;
-    @Column(nullable = false, length = 20)
+    @Column(length = 20)
     private String email;
-    @Column(nullable = false, unique = true, length = 20)
+    @Column(unique = true, length = 20)
     private String telephone;
-    @Column(nullable = false, length = 20)
+    @Column(length = 20)
     private String numPermis;
     @Column(nullable = false, length = 20)
     private LocalDate dateInscription;

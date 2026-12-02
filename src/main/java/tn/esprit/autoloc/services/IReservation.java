@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.services;
 
+import tn.esprit.autoloc.DTO.ReservationResponseDto;
 import tn.esprit.autoloc.Entities.Reservation;
 
 import java.util.List;
@@ -15,4 +16,6 @@ public interface IReservation {
     Reservation affecterReservationVehicule(Long idReservation, Long idVehicule);
     Reservation desaffecterReservationClient(Long idReservation);
     Reservation affecterReservationClient(Long idReservation, Long idClient);
+    List<ReservationResponseDto> recupererReservationsDto();
+    List<ReservationResponseDto> recupererReservationsByClient(Long idClient);
 }

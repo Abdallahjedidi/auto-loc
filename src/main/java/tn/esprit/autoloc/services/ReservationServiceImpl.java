@@ -2,6 +2,8 @@ package tn.esprit.autoloc.services;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.DTO.ReservationResponseDto;
+import tn.esprit.autoloc.Mapper.ReservationMapper;
 import tn.esprit.autoloc.Entities.Reservation;
 import tn.esprit.autoloc.Repositories.ReservationRepo;
 
@@ -19,6 +21,7 @@ public class ReservationServiceImpl implements IReservation{
     private final ReservationRepo ReservationRepo;
     private final VehiculeRepo VehiculeRepo;
     private final ClientRepo ClientRepo;
+    private final ReservationMapper reservationMapper;
     @Override
     public Reservation ajouterReservation(Reservation re) {
         return ReservationRepo.save(re);
@@ -79,5 +82,15 @@ public class ReservationServiceImpl implements IReservation{
                 .orElseThrow(() -> new RuntimeException("Client introuvable avec id " + idClient));
         obj.setClient(parent);
         return ReservationRepo.save(obj);
+    }
+
+    @Override
+    public List<ReservationResponseDto> recupererReservationsDto() {
+        return reservationMapper.toDtoList(ReservationRepo.findAll());
+    }
+
+    @Override
+    public List<ReservationResponseDto> recupererReservationsByClient(Long idClient) {
+        return reservationMapper.toDtoList(ReservationRepo.findByClientIdClient(idClient));
     }
 }
