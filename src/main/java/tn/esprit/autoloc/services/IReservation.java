@@ -11,4 +11,8 @@ public interface IReservation {
     List<Reservation > recuppererReservation ();
     Set<Reservation > findReservations();
     Reservation  recupererReservationById(Long idReservation );
+    Reservation desaffecterReservationVehicule(Long idReservation);
+    Reservation affecterReservationVehicule(Long idReservation, Long idVehicule);
+    Reservation desaffecterReservationClient(Long idReservation);
+    Reservation affecterReservationClient(Long idReservation, Long idClient);
 }

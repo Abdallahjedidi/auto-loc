@@ -5,6 +5,10 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Reservation;
 import tn.esprit.autoloc.Repositories.ReservationRepo;
 
+import tn.esprit.autoloc.Entities.Vehicule;
+import tn.esprit.autoloc.Repositories.VehiculeRepo;
+import tn.esprit.autoloc.Entities.Client;
+import tn.esprit.autoloc.Repositories.ClientRepo;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -13,6 +17,8 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class ReservationServiceImpl implements IReservation{
     private final ReservationRepo ReservationRepo;
+    private final VehiculeRepo VehiculeRepo;
+    private final ClientRepo ClientRepo;
     @Override
     public Reservation ajouterReservation(Reservation re) {
         return ReservationRepo.save(re);
@@ -37,5 +43,41 @@ public class ReservationServiceImpl implements IReservation{
     @Override
     public Reservation recupererReservationById(Long idReservation) {
         return ReservationRepo.findById(idReservation).get();
+    }
+
+    @Override
+    public Reservation desaffecterReservationVehicule(Long idReservation) {
+        Reservation obj = ReservationRepo.findById(idReservation)
+                .orElseThrow(() -> new RuntimeException("Reservation introuvable avec id " + idReservation));
+        obj.setVehicule(null);
+        return ReservationRepo.save(obj);
+    }
+
+    @Override
+    public Reservation affecterReservationVehicule(Long idReservation, Long idVehicule) {
+        Reservation obj = ReservationRepo.findById(idReservation)
+                .orElseThrow(() -> new RuntimeException("Reservation introuvable avec id " + idReservation));
+        Vehicule parent = VehiculeRepo.findById(idVehicule)
+                .orElseThrow(() -> new RuntimeException("Vehicule introuvable avec id " + idVehicule));
+        obj.setVehicule(parent);
+        return ReservationRepo.save(obj);
+    }
+
+    @Override
+    public Reservation desaffecterReservationClient(Long idReservation) {
+        Reservation obj = ReservationRepo.findById(idReservation)
+                .orElseThrow(() -> new RuntimeException("Reservation introuvable avec id " + idReservation));
+        obj.setClient(null);
+        return ReservationRepo.save(obj);
+    }
+
+    @Override
+    public Reservation affecterReservationClient(Long idReservation, Long idClient) {
+        Reservation obj = ReservationRepo.findById(idReservation)
+                .orElseThrow(() -> new RuntimeException("Reservation introuvable avec id " + idReservation));
+        Client parent = ClientRepo.findById(idClient)
+                .orElseThrow(() -> new RuntimeException("Client introuvable avec id " + idClient));
+        obj.setClient(parent);
+        return ReservationRepo.save(obj);
     }
 }

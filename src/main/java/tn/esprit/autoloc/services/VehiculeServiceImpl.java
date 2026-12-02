@@ -40,12 +40,22 @@ public class VehiculeServiceImpl implements IVehicule{
     public Vehicule recupererVehiculeById(Long idVehicule) {
         return VehiculeRepo.findById(idVehicule).get();
     }
+
     @Override
-    public Vehicule affecter(Long idVehicule,Long idAgence){
-        Vehicule vehicule = VehiculeRepo.findById(idVehicule).get();
-        Agence Agence = AgenceRepo.findById(idAgence).get();
-        Agence.getVehicule().add(vehicule);
-        AgenceRepo.save(Agence);
-        return vehicule;
+    public Vehicule desaffecterVehicule(Long idVehicule) {
+        Vehicule obj = VehiculeRepo.findById(idVehicule)
+                .orElseThrow(() -> new RuntimeException("Vehicule introuvable avec id " + idVehicule));
+        obj.setAgence(null);
+        return VehiculeRepo.save(obj);
+    }
+
+    @Override
+    public Vehicule affecterVehicule(Long idVehicule, Long idAgence) {
+        Vehicule obj = VehiculeRepo.findById(idVehicule)
+                .orElseThrow(() -> new RuntimeException("Vehicule introuvable avec id " + idVehicule));
+        Agence parent = AgenceRepo.findById(idAgence)
+                .orElseThrow(() -> new RuntimeException("Agence introuvable avec id " + idAgence));
+        obj.setAgence(parent);
+        return VehiculeRepo.save(obj);
     }
 }

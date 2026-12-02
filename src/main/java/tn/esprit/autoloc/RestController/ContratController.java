@@ -31,4 +31,12 @@ public class ContratController {
         iContrat.supprimerContrat(idContrat);
     }
 
+    @PutMapping("/desaffecterContrat/{idContrat}")
+    public Contrat desaffecterContrat(@PathVariable("idContrat") Long idContrat){
+        return iContrat.desaffecterContrat(idContrat);
+    }
+    @PutMapping("/affecterContrat/{idContrat}/{idReservation}")
+    public Contrat affecterContrat(@PathVariable("idContrat") Long idContrat, @PathVariable("idReservation") Long idReservation){
+        return iContrat.affecterContrat(idContrat, idReservation);
+    }
 }

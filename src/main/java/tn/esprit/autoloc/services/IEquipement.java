@@ -11,4 +11,7 @@ public interface IEquipement {
     List<Equipement > recuppererEquipement ();
     Set<Equipement > findEquipements();
     Equipement  recupererEquipementById(Long idEquipement );
+    Equipement affecterEquipementAVehicule(Long idEquipement, Long idVehicule);
+    Equipement desaffecterEquipementDeVehicule(Long idEquipement, Long idVehicule);
+    Equipement desaffecterEquipement(Long idEquipement);
 }

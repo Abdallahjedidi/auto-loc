@@ -11,4 +11,6 @@ public interface IMaintenance {
     List<Maintenance > recuppererMaintenance ();
     Set<Maintenance > findMaintenances();
     Maintenance  recupererMaintenanceById(Long idMaintenance );
+    Maintenance desaffecterMaintenance(Long idMaintenance);
+    Maintenance affecterMaintenance(Long idMaintenance, Long idVehicule);
 }

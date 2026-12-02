@@ -30,4 +30,13 @@ public class PaiementController {
     public void supprimerPaiement(@PathVariable("idPaiement") Long idPaiement){
         iPaiement.supprimerPaiement(idPaiement);
     }
+
+    @PutMapping("/desaffecterPaiement/{idPaiement}")
+    public Paiement desaffecterPaiement(@PathVariable("idPaiement") Long idPaiement){
+        return iPaiement.desaffecterPaiement(idPaiement);
+    }
+    @PutMapping("/affecterPaiement/{idPaiement}/{idContrat}")
+    public Paiement affecterPaiement(@PathVariable("idPaiement") Long idPaiement, @PathVariable("idContrat") Long idContrat){
+        return iPaiement.affecterPaiement(idPaiement, idContrat);
+    }
 }

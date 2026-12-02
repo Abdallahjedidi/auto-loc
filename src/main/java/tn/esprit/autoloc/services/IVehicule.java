@@ -11,5 +11,6 @@ public interface IVehicule {
     List<Vehicule > recuppererVehicule ();
     Set<Vehicule > findVehicules();
     Vehicule  recupererVehiculeById(Long idVehicule );
-    Vehicule affecter(Long idVehicule,Long idAgence);
+    Vehicule desaffecterVehicule(Long idVehicule);
+    Vehicule affecterVehicule(Long idVehicule, Long idAgence);
 }

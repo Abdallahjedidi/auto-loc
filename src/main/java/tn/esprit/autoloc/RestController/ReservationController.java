@@ -30,4 +30,22 @@ public class ReservationController {
     public void supprimerReservation(@PathVariable("idReservation") Long idReservation){
         iReservation.supprimerReservation(idReservation);
     }
+
+    @PutMapping("/desaffecterReservationVehicule/{idReservation}")
+    public Reservation desaffecterReservationVehicule(@PathVariable("idReservation") Long idReservation){
+        return iReservation.desaffecterReservationVehicule(idReservation);
+    }
+    @PutMapping("/affecterReservationVehicule/{idReservation}/{idVehicule}")
+    public Reservation affecterReservationVehicule(@PathVariable("idReservation") Long idReservation, @PathVariable("idVehicule") Long idVehicule){
+        return iReservation.affecterReservationVehicule(idReservation, idVehicule);
+    }
+
+    @PutMapping("/desaffecterReservationClient/{idReservation}")
+    public Reservation desaffecterReservationClient(@PathVariable("idReservation") Long idReservation){
+        return iReservation.desaffecterReservationClient(idReservation);
+    }
+    @PutMapping("/affecterReservationClient/{idReservation}/{idClient}")
+    public Reservation affecterReservationClient(@PathVariable("idReservation") Long idReservation, @PathVariable("idClient") Long idClient){
+        return iReservation.affecterReservationClient(idReservation, idClient);
+    }
 }

@@ -11,4 +11,6 @@ public interface IContrat {
     List<Contrat> recuppererContrat();
     Set<Contrat> findContrats();
     Contrat recupererContratById(Long idContrat);
+    Contrat desaffecterContrat(Long idContrat);
+    Contrat affecterContrat(Long idContrat, Long idReservation);
 }

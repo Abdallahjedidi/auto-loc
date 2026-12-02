@@ -11,4 +11,6 @@ public interface IPaiement {
     List<Paiement > recuppererPaiement ();
     Set<Paiement > findPaiements();
     Paiement  recupererPaiementById(Long idPaiement );
+    Paiement desaffecterPaiement(Long idPaiement);
+    Paiement affecterPaiement(Long idPaiement, Long idContrat);
 }

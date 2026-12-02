@@ -30,4 +30,13 @@ public class MaintenanceController {
     public void supprimerMaintenance(@PathVariable("idMaintenance") Long idMaintenance){
         iMaintenance.supprimerMaintenance(idMaintenance);
     }
+
+    @PutMapping("/desaffecterMaintenance/{idMaintenance}")
+    public Maintenance desaffecterMaintenance(@PathVariable("idMaintenance") Long idMaintenance){
+        return iMaintenance.desaffecterMaintenance(idMaintenance);
+    }
+    @PutMapping("/affecterMaintenance/{idMaintenance}/{idVehicule}")
+    public Maintenance affecterMaintenance(@PathVariable("idMaintenance") Long idMaintenance, @PathVariable("idVehicule") Long idVehicule){
+        return iMaintenance.affecterMaintenance(idMaintenance, idVehicule);
+    }
 }
