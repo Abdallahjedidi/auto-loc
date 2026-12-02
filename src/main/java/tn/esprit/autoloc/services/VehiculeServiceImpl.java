@@ -4,7 +4,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Vehicule;
 import tn.esprit.autoloc.Repositories.VehiculeRepo;
-
+import tn.esprit.autoloc.Entities.Agence;
+import tn.esprit.autoloc.Repositories.AgenceRepo;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -13,6 +14,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class VehiculeServiceImpl implements IVehicule{
     private final VehiculeRepo VehiculeRepo;
+    private final AgenceRepo AgenceRepo;
     @Override
     public Vehicule ajouterVehicule(Vehicule pa) {
         return VehiculeRepo.save(pa);
@@ -37,5 +39,13 @@ public class VehiculeServiceImpl implements IVehicule{
     @Override
     public Vehicule recupererVehiculeById(Long idVehicule) {
         return VehiculeRepo.findById(idVehicule).get();
+    }
+    @Override
+    public Vehicule affecter(Long idVehicule,Long idAgence){
+        Vehicule vehicule = VehiculeRepo.findById(idVehicule).get();
+        Agence Agence = AgenceRepo.findById(idAgence).get();
+        Agence.getVehicule().add(vehicule);
+        AgenceRepo.save(Agence);
+        return vehicule;
     }
 }

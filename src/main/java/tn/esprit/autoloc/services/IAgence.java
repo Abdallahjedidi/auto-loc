@@ -11,4 +11,5 @@ public interface IAgence {
     List<Agence> recuppererAgence();
     Set<Agence> findAgences();
     Agence recupererAgenceById(Long idAgence);
+
 }
