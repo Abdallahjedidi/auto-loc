@@ -7,6 +7,8 @@ import tn.esprit.autoloc.Entities.*;
 import tn.esprit.autoloc.services.*;
 
 
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -58,5 +60,12 @@ public class ReservationController {
     @GetMapping("/reservations/client/{idClient}")
     public List<ReservationResponseDto> getReservationsByClient(@PathVariable("idClient") Long idClient){
         return iReservation.recupererReservationsByClient(idClient);
+    }
+
+    // ---- Atelier Keywords : Partie V - Scenario 14 ----
+    @GetMapping("/reservations/debut-apres/{date}")
+    public List<ReservationResponseDto> rechercherDebutApres(
+            @PathVariable("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date){
+        return iReservation.rechercherDebutApres(date);
     }
 }

@@ -11,6 +11,7 @@ import tn.esprit.autoloc.Entities.Vehicule;
 import tn.esprit.autoloc.Repositories.VehiculeRepo;
 import tn.esprit.autoloc.Entities.Client;
 import tn.esprit.autoloc.Repositories.ClientRepo;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -92,5 +93,10 @@ public class ReservationServiceImpl implements IReservation{
     @Override
     public List<ReservationResponseDto> recupererReservationsByClient(Long idClient) {
         return reservationMapper.toDtoList(ReservationRepo.findByClientIdClient(idClient));
+    }
+
+    @Override
+    public List<ReservationResponseDto> rechercherDebutApres(LocalDate date) {
+        return reservationMapper.toDtoList(ReservationRepo.findByDatDebutAfter(date));
     }
 }
